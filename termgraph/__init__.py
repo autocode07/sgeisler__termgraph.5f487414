@@ -70,48 +70,8 @@ class CandleStickGraph:
             return self.COLOR_NEGATIVE
 
     def _render_candle_at(self, candle: Candle, height_unit: int, colorize: bool) -> str:
-        height_unit = float(height_unit)
-
-        ts = self._to_height_units(candle.top_stick)
-        tc = self._to_height_units(candle.top_candle)
-
-        bs = self._to_height_units(candle.bottom_stick)
-        bc = self._to_height_units(candle.bottom_candle)
-
-        if ceil(ts) >= height_unit >= floor(tc):
-            if tc - height_unit > 0.75:
-                return (self._candle_color(candle) if colorize else "") + self.SYMBOL_CANDLE
-            elif (tc - height_unit) > 0.25:
-                if (ts - height_unit) > 0.75:
-                    return (self._candle_color(candle) if colorize else "") + self.SYMBOL_HALF_TOP
-                else:
-                    return (self._candle_color(candle) if colorize else "") + self.SYMBOL_HALF_CANDLE_TOP
-            else:
-                if (ts - height_unit) > 0.75:
-                    return (self.COLOR_NEUTRAL if colorize else "") + self.SYMBOL_STICK
-                elif (ts - height_unit) > 0.25:
-                    return (self.COLOR_NEUTRAL if colorize else "") + self.SYMBOL_HALF_STICK_TOP
-                else:
-                    return self.SYMBOL_NOTHING
-        elif floor(tc) >= height_unit >= ceil(bc):
-            return (self._candle_color(candle) if colorize else "") + self.SYMBOL_CANDLE
-        elif ceil(bc) >= height_unit >= floor(bs):
-            if (bc - height_unit) < 0.25:
-                return (self._candle_color(candle) if colorize else "") + self.SYMBOL_CANDLE
-            elif (bc - height_unit) < 0.75:
-                if (bs - height_unit) < 0.25:
-                    return (self._candle_color(candle) if colorize else "") + self.SYMBOL_HALF_BOTTOM
-                else:
-                    return (self._candle_color(candle) if colorize else "") + self.SYMBOL_HALF_CANDLE_BOTTOM
-            else:
-                if (bs - height_unit) < 0.25:
-                    return (self.COLOR_NEUTRAL if colorize else "") + self.SYMBOL_STICK
-                elif (bs - height_unit) < 0.75:
-                    return (self.COLOR_NEUTRAL if colorize else "") + self.SYMBOL_HALF_STICK_BOTTOM
-                else:
-                    return self.SYMBOL_NOTHING
-        else:
-            return self.SYMBOL_NOTHING
+        """TODO: Implement this function"""
+        pass
 
     def draw(self, colorize: bool = True) -> str:
         output_str = "\n"
