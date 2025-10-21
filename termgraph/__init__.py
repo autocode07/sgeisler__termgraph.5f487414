@@ -16,7 +16,8 @@ class Candle:
 
     @property
     def top_stick(self):
-        return self.max_value
+        """TODO: Implement this function"""
+        pass
 
     @property
     def bottom_stick(self):
