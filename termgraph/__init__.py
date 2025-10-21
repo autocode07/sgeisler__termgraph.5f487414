@@ -24,7 +24,8 @@ class Candle:
 
     @property
     def top_candle(self):
-        return max(self.begin_value, self.end_value)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def bottom_candle(self):
